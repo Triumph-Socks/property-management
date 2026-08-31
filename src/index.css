@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  --color-paper-50: #f7f8f2;
+  --color-paper-100: #f0f1e8;
+  --color-paper-200: #e5e7da;
+  --color-paper-300: #d4d7c6;
+  --color-paper-400: #b9bea8;
+
+  --color-ink-950: #0b1d16;
+  --color-ink-900: #10281e;
+  --color-ink-800: #17382a;
+  --color-ink-700: #1f4735;
+  --color-ink-600: #2a5943;
+  --color-ink-500: #3a6e55;
+  --color-ink-400: #5c8a72;
+
+  --color-pine-700: #174a34;
+  --color-pine-600: #1e5b41;
+  --color-pine-500: #2e7d5b;
+  --color-pine-200: #c6e0d1;
+  --color-pine-100: #e2efe7;
+
+  --color-gold-600: #b77e1d;
+  --color-gold-500: #e39e2e;
+  --color-gold-400: #efaf45;
+  --color-gold-300: #f6c877;
+  --color-gold-100: #fbefd7;
+
+  --color-brick-700: #77281c;
+  --color-brick-600: #8c2f22;
+  --color-brick-500: #a63a2b;
+  --color-brick-200: #f0c9c0;
+  --color-brick-100: #f9e4df;
+
+  --color-lagoon-700: #1f4b61;
+  --color-lagoon-600: #275973;
+  --color-lagoon-500: #2f6d8c;
+  --color-lagoon-100: #e1eef3;
+
+  --shadow-lift: 0 1px 2px rgba(16, 40, 30, 0.05), 0 8px 24px -12px rgba(16, 40, 30, 0.18);
+  --shadow-deep: 0 24px 60px -24px rgba(11, 29, 22, 0.45);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  @apply bg-paper-50 text-ink-900 font-sans antialiased;
+  font-size: 14px;
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-ink-950);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c3c7b4 transparent;
+}
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c3c7b4;
+  border-radius: 8px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-topo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%2310281e' stroke-opacity='0.045' stroke-width='1.1'%3E%3Cpath d='M0 236q60-46 130-14t170-30'/%3E%3Cpath d='M0 196q70-40 150-6t150-26'/%3E%3Cpath d='M0 156q65-34 140-2t160-22'/%3E%3Cpath d='M0 116q75-30 155 4t145-18'/%3E%3Cpath d='M0 76q60-26 140 8t160-14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-rail {
+  background-image: radial-gradient(rgba(246, 200, 119, 0.07) 1px, transparent 1px),
+    linear-gradient(160deg, #10281e 0%, #0b1d16 70%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-paper-200 rounded-xl shadow-[0_1px_2px_rgba(16,40,30,0.04)];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-[13px] px-3.5 h-9 transition-all duration-150 select-none cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:pointer-events-none active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-pine-500;
+  }
+  .btn-primary {
+    @apply bg-pine-600 text-paper-50 hover:bg-pine-700 shadow-sm;
+  }
+  .btn-gold {
+    @apply bg-gold-400 text-ink-950 hover:bg-gold-500 shadow-sm;
+  }
+  .btn-ghost {
+    @apply border border-paper-300 bg-white text-ink-800 hover:border-ink-400 hover:bg-paper-100;
+  }
+  .btn-quiet {
+    @apply text-ink-600 hover:bg-paper-100;
+  }
+  .btn-danger {
+    @apply bg-brick-500 text-paper-50 hover:bg-brick-600;
+  }
+  .input {
+    @apply w-full h-9 rounded-lg border border-paper-300 bg-white px-3 text-[13px] text-ink-900 placeholder:text-stone-400 outline-none transition focus:border-pine-500 focus:ring-2 focus:ring-pine-500/15;
+  }
+  .label {
+    @apply block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500 mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 h-[22px] text-[11px] font-semibold whitespace-nowrap;
+  }
+  .eyebrow {
+    @apply font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-stone-500;
+  }
+  .th {
+    @apply text-left text-[10.5px] font-semibold uppercase tracking-[0.13em] text-stone-500 px-4 py-2.5 whitespace-nowrap;
+  }
+  .td {
+    @apply px-4 py-3 text-[13px] align-middle;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(227, 158, 46, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(227, 158, 46, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(227, 158, 46, 0); }
+}
+.pulse-dot {
+  animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .app-chrome {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible;
+  }
+  .print-sheet {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+  }
+  .print-sheet * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
